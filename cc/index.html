@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#78cfff">
+  <meta name="description" content="ChemRail Odyssey, a cheerful Chemistry platform adventure.">
+  <title>ChemRail Odyssey</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9A%97%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="storyScreen" class="screen story-screen active" aria-labelledby="storyTitle">
+      <button class="corner-button" id="skipStory" type="button">Skip story</button>
+      <div class="sky-decor" aria-hidden="true"><i></i><i></i><i></i><b>⚗</b><b>H₂O</b></div>
+      <div class="story-stage">
+        <div class="story-card">
+          <p class="eyebrow">CHEMRAIL KINGDOM PRESENTS</p>
+          <h1 id="storyTitle">CHEMRAIL<br>ODYSSEY</h1>
+          <p id="storyText" class="story-text"></p>
+          <div class="story-dots" id="storyDots" aria-label="Story progress"></div>
+          <button id="storyNext" class="primary-button" type="button">Next</button>
+        </div>
+        <div class="guardian guardian-large entering" aria-label="Rail Guardian, a cheerful young explorer"><span class="hat">⚗</span><span class="face">•‿•</span><span class="scarf"></span><span class="pack">✦</span></div>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen menu-screen" aria-labelledby="menuTitle">
+      <div class="menu-sky" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="float-symbol">Na</span><span class="float-symbol two">O</span><span class="float-symbol three">⚗</span></div>
+      <div class="village" aria-hidden="true"><span class="tree"></span><span class="tree second"></span><span class="house"></span><span class="flowers">✿ ✿ ✿</span><span class="tiny-train">🚂</span></div>
+      <div class="menu-card">
+        <p class="eyebrow">A MATRICULATION CHEMISTRY ADVENTURE</p>
+        <h1 id="menuTitle">CHEMRAIL <em>ODYSSEY</em></h1>
+        <p class="tagline">Every Journey Starts with Matter.</p>
+        <nav class="menu-buttons" aria-label="Main menu">
+          <button class="primary-button big" data-action="start">Start Journey</button>
+          <button class="menu-button" data-action="continue">Continue Journey</button>
+          <button class="menu-button" data-action="levels">Level Select</button>
+          <button class="menu-button" data-action="howto">How to Play</button>
+          <button class="menu-button" data-action="notes">Matter Notes</button>
+          <button class="menu-button" data-action="settings">Settings</button>
+          <button class="menu-button" data-action="credits">Credits</button>
+        </nav>
+      </div>
+      <p class="menu-tip">Use keyboard or touch controls • Your progress is saved on this device</p>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" aria-label="ChemRail Odyssey gameplay">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Platform game area"></canvas>
+      <div class="game-hud">
+        <button id="pauseButton" class="hud-pill pause-pill" type="button" aria-label="Pause game">Ⅱ</button>
+        <div class="hud-pill level-pill"><span id="hudLevel">1</span><span id="hudName">Blossom Railway</span></div>
+        <div class="hud-pill heart-pill" aria-label="Hearts"><span id="hearts">♥ ♥ ♥ ♥ ♥</span></div>
+        <div class="hud-pill fragment-pill" aria-label="Crystal fragments"><span>✦</span> <span id="fragments">0</span>/5</div>
+      </div>
+      <div id="gameHint" class="game-hint" role="status"></div>
+      <div id="touchControls" class="touch-controls" aria-label="Touch controls">
+        <div class="touch-direction"><button class="touch-button" data-control="left" type="button" aria-label="Move left">◀</button><button class="touch-button" data-control="right" type="button" aria-label="Move right">▶</button></div>
+        <div class="touch-action"><button class="touch-button interact" data-control="interact" type="button" aria-label="Interact">E</button><button class="touch-button jump" data-control="jump" type="button" aria-label="Jump">▲</button></div>
+      </div>
+    </section>
+
+    <div id="panelOverlay" class="overlay" hidden>
+      <section id="panelCard" class="panel-card" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+        <button id="panelClose" class="panel-close" type="button" aria-label="Close">×</button>
+        <div id="panelContent"></div>
+      </section>
+    </div>
+
+    <div id="questionOverlay" class="overlay question-overlay" hidden>
+      <section class="question-card" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+        <div class="question-topline"><span id="questionCount">CHEMISTRY CHALLENGE</span><button id="questionNotes" class="small-button" type="button">Matter Notes</button></div>
+        <h2 id="questionTitle"></h2>
+        <p id="questionInstruction" class="question-instruction"></p>
+        <div id="questionFormula" class="formula" hidden></div>
+        <div id="questionContent" class="question-content"></div>
+        <div id="questionFeedback" class="feedback" role="status"></div>
+        <div class="question-actions"><button id="questionHint" class="small-button" type="button">Hint</button><button id="questionSubmit" class="primary-button" type="button">Check answer</button></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="rotateHint" class="rotate-hint" aria-hidden="true">↻ For a wider view, rotate your device.</div>
+  </main>
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
